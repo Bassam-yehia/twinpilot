@@ -1,0 +1,37 @@
+appId: com.twinpilot.studio
+productName: TwinPilot
+copyright: TwinPilot Local Workbench
+directories:
+  output: dist-release
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - chrome-bridge/**/*
+  - package.json
+asarUnpack:
+  - chrome-bridge/**/*
+extraResources:
+  - from: chrome-bridge
+    to: chrome-bridge
+  - from: build
+    to: assets
+    filter:
+      - icon.png
+      - icon.ico
+      - tray.png
+win:
+  icon: build/icon.ico
+  target:
+    - nsis
+    - dir
+  signAndEditExecutable: false
+  verifyUpdateCodeSignature: false
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: TwinPilot
+  uninstallDisplayName: TwinPilot
+  runAfterFinish: false

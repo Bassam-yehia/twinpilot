@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "TwinPilot Gemini Bridge",
+  "version": "1.5.2",
+  "description": "Connects your signed-in gemini.google.com tab in Chrome or Edge to the local TwinPilot desktop app over loopback WebSocket (127.0.0.1).",
+  "permissions": ["storage", "tabs", "alarms", "scripting"],
+  "host_permissions": ["https://gemini.google.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://gemini.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TwinPilot Bridge"
+  }
+}
